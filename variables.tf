@@ -1,0 +1,20 @@
+variable "bucket_name" {
+  description = "Name of the S3 bucket"
+  type        = string
+
+  validation {
+    condition     = length(var.bucket_name) >= 3 && length(var.bucket_name) <= 63
+    error_message = "S3 bucket name must be between 3 and 63 characters."
+  }
+}
+
+variable "environment" {
+  description = "Environment name"
+  type        = string
+  default     = "Learning"
+
+  validation {
+    condition     = contains(["Dev", "Test", "Production", "Learning"], var.environment)
+    error_message = "Environment must be Dev, Test, Production, or Learning."
+  }
+}
